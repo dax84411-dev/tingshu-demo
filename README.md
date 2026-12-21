@@ -3,6 +3,8 @@
 把一份 PDF 丢进去，几分钟，出来一段能戴耳机听的有声书。
 **本地解析 · 0 成本（微软 Edge 免费语音接口 edge-tts）· 不需要 GPU**
 
+![听书工作台界面](workbench/screenshot_result.png)
+
 > 之前发过的「听书试听机」小样片在 [`demo/`](demo/)；**真正能用的工作台在 [`workbench/`](workbench/)**。
 
 ## 它能干什么
