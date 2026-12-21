@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听书试听机 · 开源 Demo</title>
+<meta name="description" content="听书试听机：一个纯静态的试听 Demo —— 本地脚本 + 微软免费语音接口，把文档变成能戴耳机听的声音。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>听书试听机 <em>DEMO</em></span>
+    </div>
+    <div class="pills" aria-label="特性">
+      <span>纯静态</span><span>离线运行</span><span>0 成本</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>把文档，<span class="hl">听</span>成声音</h1>
+    <p class="sub">这是一段用「本地脚本 + 微软免费语音接口」合成的样片。<br>戴上耳机，点播放。</p>
+  </section>
+
+  <section class="player" aria-label="试听播放器">
+    <div class="tabs" id="tabs" role="tablist" aria-label="试听片段"></div>
+
+    <div class="now">
+      <button id="playBtn" class="play" type="button" aria-label="播放或暂停">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11.2-6.8a1 1 0 0 0 0-1.7L9.52 4.35A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2" fill="currentColor"/></svg>
+      </button>
+      <div class="np">
+        <div class="np-title" id="npTitle">—</div>
+        <div class="track" id="track" role="slider" aria-label="播放进度">
+          <div class="track-fill" id="trackFill"></div>
+        </div>
+        <div class="times"><span id="curTime">0:00</span><span class="sep">/</span><span id="durTime">0:00</span></div>
+      </div>
+    </div>
+
+    <ol class="transcript" id="transcript"></ol>
+    <p class="tip">点任意一句，跳到那里听</p>
+  </section>
+
+  <section class="how">
+    <h2>这段声音是怎么来的</h2>
+    <ol class="steps">
+      <li>
+        <b>1</b>
+        <div><h3>本地解析</h3><p>文档放进来，本地提取全文、按段落切成句子</p></div>
+      </li>
+      <li>
+        <b>2</b>
+        <div><h3>免费合成</h3><p>句子交给微软 Edge 的免费语音接口，逐段合成（晓晓音色）</p></div>
+      </li>
+      <li>
+        <b>3</b>
+        <div><h3>字幕对齐</h3><p>音频 + 句级时间轴，装进一个网页，戴上耳机就能听</p></div>
+      </li>
+    </ol>
+    <p class="fine">※ 本 Demo 纯静态离线运行：无后端、无统计脚本、无外链请求。声音由 edge-tts 免费接口合成，文案为原创示例。</p>
+  </section>
+
+  <footer class="foot">
+    <span>听书试听机 · 开源 Demo</span>
+    <span>MIT License</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
