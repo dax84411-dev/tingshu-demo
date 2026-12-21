@@ -1,59 +1,60 @@
-# 听书试听机 · 开源 Demo
+# 🎧 听书工作台 · PDF → 有声书（开源版）
 
-> 把文档，听成声音。
+把一份 PDF 丢进去，几分钟，出来一段能戴耳机听的有声书。
+**本地解析 · 0 成本（微软 Edge 免费语音接口 edge-tts）· 不需要 GPU**
 
-一个纯静态的**试听 Demo**：展示「本地解析 → 微软免费语音接口 → 句级字幕对齐」这条链路做出来的实际听感。
+> 之前发过的「听书试听机」小样片在 [`demo/`](demo/)；**真正能用的工作台在 [`workbench/`](workbench/)**。
 
-## 它是什么 / 不是什么
+## 它能干什么
 
-- ✅ **是什么**：一个「试听机」——点开就能听 3 段预先合成好的样片，字幕逐句高亮，点任意一句可以跳过去听。
-- ❌ **不是什么**：不是在线 PDF 转换器。纯静态网页没有后端、不联网，也不会读取或上传你的文件。
+| | |
+|---|---|
+| 丢进去 | 一份带文字层的 PDF（论文 / 行业报告 / 课件…） |
+| 出来 | 一个 mp3（网页里直接播放，也存到 `workbench/out/`） |
+| 音色 | 晓晓（女）/ 云希（男）/ 晓伊（女）/ 云健（男） |
+| 上限 | 默认 50000 字（改 `core.py` 的 `MAX_CHARS` 可放大） |
 
-完整工作台是本地跑的（文档本地解析 → 切句 → 调用语音接口逐段合成 → 播放）；本 Demo 展示的是「听起来是什么效果」。
+## 什么样的电脑能跑
 
-## 30 秒跑起来
+| 项目 | 要求 |
+|---|---|
+| 系统 | Windows 10 / 11（一键脚本）/ macOS / Linux |
+| Python | 3.9 或更高（实测 3.13） |
+| 内存 | 4GB 及以上 |
+| 显卡 | **不需要** —— 无独显 / 核显也行（纯 CPU） |
+| 硬盘 | 约 200MB（依赖 + 输出） |
+| 网络 | 合成时需要（微软免费接口 edge-tts，无需注册、无需 key） |
 
-直接双击 `index.html`（Chrome / Edge / Safari 都行）；或者：
+## 三步跑起来（Windows）
+
+1. 装 Python：python.org 下载安装，勾 **Add python.exe to PATH**
+2. 双击 **`workbench/start.bat`**（首次会自动建 `.venv`、装依赖、起网页）
+3. 浏览器打开 **http://127.0.0.1:7880** → 拖入 PDF → 点「🎧 一键生成语音」
+
+命令行也行：
 
 ```
-python -m http.server 8791
+cd workbench
+pip install -r requirements.txt
+python convert.py 你的文件.pdf
+# → out/你的文件.mp3
 ```
 
-然后打开 <http://127.0.0.1:8791/>
+详细说明见 [`workbench/README.md`](workbench/README.md)。
+
+## 常见问题（速览）
+
+- **扫描版 PDF？** 读不了——没有文字层，要先 OCR
+- **断网？** 文字解析全在本地；合成那步要联网
+- **隐私？** 解析在本地；合成时文本会发给微软语音接口（edge-tts）
+- **多长？** 默认 50000 字上限
 
 ## 目录
 
-| 文件 | 说明 |
-|---|---|
-| `index.html` | 页面结构 |
-| `style.css` | 样式 |
-| `app.js` | 播放器逻辑（播放/暂停、进度条、逐句高亮、点句跳转、空格键） |
-| `data.js` | 由 `gen_tts.py` 生成的音频索引 + 句级时间轴 |
-| `audio/*.mp3` | 由 `gen_tts.py` 生成的三段示例音频 |
-| `gen_tts.py` | 用 edge-tts 重新生成 `audio/` 与 `data.js` |
-
-## 想换成自己的内容？
-
-1. 打开 `gen_tts.py`，改 `SAMPLES` 里的 `title` / `text`
-2. `pip install -r requirements.txt`
-3. `python gen_tts.py`
-4. 刷新页面即可（前端不用改）
-
-## 技术链
-
 ```
-SAMPLES(text) ──edge-tts(zh-CN-XiaoxiaoNeural)──▶ mp3 + SentenceBoundary(offset/duration)
-                                                      │
-                                                      ▼
-                                                 data.js ──▶ 纯静态播放器
+workbench/   真正能用的工作台（app.py 网页 / convert.py 命令行 / core.py 核心 / start.bat 一键启动）
+demo/        听书试听机（纯静态试听页 + gen_tts.py，演示用）
 ```
-
-- 合成音频时需要联网；**播放阶段完全离线**
-- 声音来自微软 Edge 的免费语音接口（edge-tts），本 Demo 不产生任何付费调用
-
-## 隐私 / 数据
-
-无统计脚本、无外链请求、无 Cookie、无后端。浏览器只加载本目录里的文件。
 
 ## License
 
